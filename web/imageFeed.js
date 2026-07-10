@@ -181,7 +181,7 @@ app.registerExtension({
 				}
 			});
 
-			const limited = images.slice(0, 150);
+			const limited = images.slice(0, 1000);
 			localStorage.setItem("pysssss.ImageFeed.PersistedImages", JSON.stringify(limited));
 		}
 
@@ -367,6 +367,8 @@ app.registerExtension({
 								await app.handleFile(file);
 							} catch (err) {
 								console.error("[ImageFeed Helper] Failed to import workflow:", err);
+							} finally {
+								lightbox.close();
 							}
 						}
 					}
